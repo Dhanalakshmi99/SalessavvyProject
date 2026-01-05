@@ -1,0 +1,389 @@
+
+React commands: vs code lo project creation kosam
+================================================================================================
+
+npm install -g create -vite
+create -vite salessavvy --template react
+cd salessavvy
+npm install
+npm run dev
+
+
+
+
+npm create vite@latest salessavvy -- --template react
+cd salessavvy
+npm install
+npm run dev --- this for run the project
+
+Router creation kosam:
+
+npm install react react-dom react-router-dom
+
+every time port number change avakunda same use cheyali ante vscode lo pacakage.json lo  "scripts: {  "dev": "vite --port 5174" ila ivvali 
+incase 5174 busy unte dani kinda rasina command use chesi kill chesi malli reuse chesukovachu so deni valla backend code lo port number change chevalisina avasram ledu
+
+kill -9 $(lsof -ti:5174)  --this for killing the port or stop working that port
+
+==================================================================================================================
+		Razorpay keys
+===================================================================================================
+
+
+first razorpay dependency add cheyali
+
+login email:dhanalakshmikonduru7@gmail.com
+Name:Dhanalakshmi konduru
+phone number:7993493625
+
+
+(or)
+
+gmail:kondurudhanalakshmi99@gmail.com
+password:Dhana@99
+Fullname:Dhanalakshmi k
+phone number:6304080599
+
+
+Go to chrome->type razorpay test api->razorpay X test mode->signup and login(while login ne need to give account details)->go to profile icon -> go to razorpay dashboard->Test mode enable kinda generate api keys untundi dani select cheyali->apikey and integration pakana create key or generate key untundi adhi slect cheyali-> new key generate avvutundi -> download click chesi save chesukovali-> if it already generate ayite regenerate key pai click chesi download chesukovali
+
+next a keyid and secreate key ni application.properties lo add cheyali.
+
+and cartpage.jsx lo kuda key degara adhe key id paste cheyali kinda ichinattu ga cheyali and index.html lo razorpay script add cheyali  
+
+idhi index.html lo
+ <!-- Razorpay Checkout Script -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  </head>
+
+idhi cartpage.jsx lo
+
+ // Open Razorpay checkout interface
+      const options = {
+        key: "rzp_test_RlSqdcBprVA8nY", // Replace with your Razorpay Key ID
+
+
+
+===================================================================================================
+first mail id keys:
+razorpay.key_id:rzp_test_RlSqdcBprVA8nY
+razorpay.key_secret:ba9zquyZCFougxcP5lBBrra6
+       
+===============================================================================================
+2nd mail id keys:(e application lo e keys use chesanu)
+razorpay.key_id=rzp_test_RlXnbhn8UaEbEL
+
+razorpay.key_secret=vIfXVAsLHzVr4nEcqWL5Qeb7
+
+
+
+✅ 1. You are using Razorpay TEST MODE, and test card always fails OTP
+
+In Test Mode, Razorpay uses simulated banks.
+
+👉 For success, you MUST use:
+
+Card Number: 4111 1111 1111 1111
+OTP: 123456
+Expiry: Any future date
+CVV: 111
+
+If you enter ANY OTHER OTP → you get:
+
+❌ “OTP Failed”
+
+
+(or)
+
+we can use wallets also we can enter any 6 digit otp for testmode(naku wallets lo payment success ayyindi)
+
+
+
+===================================================================================================================
+Dockerization kosam:
+
+1.install docker desktop in laptop
+
+2.sample/trail kosam oka DemoDOcker spring project create chesi danilo controller  class rasi ,spring web dependency add chesam,right click on project create two files
+
+example:DemoDocker project
+  
+1.Dockerfile(give name like this only no need to add .txt like that)
+
+# Use a lightweight Java image
+FROM eclipse-temurin:24-jdk
+# Set working directory
+WORKDIR /app
+# Copy application JAR file into the container
+COPY target/DemoDocker-0.0.1-SNAPSHOT.jar app.jar            (here give project name)
+# Expose the application port
+EXPOSE 8080
+# Command to run the application
+ENTRYPOINT ["java", "-jar", "app.jar"]
+
+2.docker-compose.yml
+version: '3.8'
+
+services:
+  demodocker:
+    build: .
+    container_name: demodocker          (here give project name)
+
+    ports:
+      - "8080:8080"
+
+Example 2:DemoDocker1
+
+1.Dockerfile(give name like this only no need to add .txt like that)
+
+# Use a lightweight OpenJDK image
+FROM eclipse-temurin:24-jdk-alpine
+
+# Set working directory inside the container
+WORKDIR /app
+
+# Copy the JAR file built by Maven into the container
+# Make sure you build the project first with `mvn clean package`
+COPY target/DemoDocker1-0.0.1-SNAPSHOT.jar app.jar                 (here give project name)
+
+
+# Expose the application port (Spring Boot default)
+EXPOSE 8080
+
+# Command to run the Spring Boot application
+ENTRYPOINT ["java", "-jar", "app.jar"]
+
+
+
+2.docker-compose.yml
+
+version: '3.8'
+
+services:
+  demodocker1:
+    build:
+      context:  .            # Use the current directory for the Dockerfile
+      dockerfile: Dockerfile
+    container_name: demodocker1                                             (here give project name)
+
+    ports:
+      - "8080:8080"         # Map host port 8080 to container port 8080
+    restart: unless-stopped # Automatically restart container if it crashes
+
+
+
+3.e 2 files create chesaka right click on project-> run as->maven install (or) maven build->we will see in console like jar files( D:\springprojects\DemoDocker\target\DemoDocker-0.0.1-SNAPSHOT.jar) and results tests:run.....- ila kanipistai apudu manam successful ga project run ayyinatu->next refresh project
+
+4.next left side project lo->go to target floder ->2 new files jar files(DemoDocker-0.0.1-SNAPSHOT.jar,DemoDocker-0.0.1-SNAPSHOT.jar.original) create avvutai
+
+5.open Docker desktop (it will not open do some steps-> press ctrl+shift+esc-> right click on docker desktop->end task - again tr to open it will work)
+
+6.open cmd/terminal->give commands in terminal/cmd: first path/directory change cheyali (go to cmd->give D:->cd springprojects->cd DemoDocker(spring tool suite lo unna project name same adhe  name ivvali))
+
+		1.docker build -t demodocker . (ikkada application/project name and small letters ivvali)
+
+			Bulding finished ani terminal lo vastundi and go to left side images tab->  demodocker project kanipistunda leda         			ani check cheyali.
+		
+		2.docker images(latest ga create ayina projects kanipistai)
+
+		go to images tab-> we can see newly created project(demodocker)-click run symbol
+				(or type below command it will automatically run)
+
+		3.docker-compose up --build (terminal lo created ani vastundi)-> go to browser and 				
+			type:http://localhost:8080/getmsg -> we can see msg in browser 
+			Main ga e 3 commands run cheyali
+		4.docker ps
+=====================================================================================================================================================================
+
+salessavy application backend  and database running in docker commands:(manam only salessavvy backend and MySQL database varaku matrame docker file lo rasam)--> if we want we can write docker file and yml file for frontend also then we can access full application through docker)
+
+(ante ikkada anni applictaions containers(images) laga run avvutai kada so front end ki oka container,backend ki oka container,database oka container so we need to write seperate docker files and yml files for both front end backend means vscode lo docker file and yml file and spring tool suite lo docker file yml file create cheyali,mt sql database avasram ledu)
+
+First create Dockerfile and docker-compose.yml file  in spring tool suite open chesi Sales_savvy floder lo create cheyali
+
+Dockerfile:
+
+#Base image with JRE 17 (matches Spring-Boot 3.x default)
+FROM eclipse-temurin:24-jdk-alpine
+
+#- App lives in /app inside the container
+WORKDIR /app
+
+# Copy the fat JAR that STS produced
+COPY target/*.jar Sales_savvy.jar
+
+# Copy your application.properties so Spring can pick it up
+COPY src/main/resources/application.properties /app/config/application.properties
+
+# Expose the port defined in application.properties
+EXPOSE 9090
+
+# Boot the app and tell Spring where the externalised properties live
+ENTRYPOINT ["java","-jar","Sales_savvy.jar","--spring.config.location=file:/app/config/application.properties"]
+
+
+docker-compose.yml:
+
+version: "3.9"
+
+services:
+  ###############################################################
+  # MySQL database
+  ###############################################################
+  db:
+    image: mysql:8.0
+    container_name: salessavvy-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: "root" # quotes needed for '@'
+      MYSQL_DATABASE: salessavvy
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -p\"${MYSQL_ROOT_PASSWORD}\" --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  ####################################################################
+  # Spring-Boot application
+  ####################################################################
+  app:
+    build: .
+    container_name: salessavvy-backend
+    ports:
+      - "9090:9090"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/salessavvy
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: "root"
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      JWT_SECRET: your-very-long-secure-secret-key-for-production-12345678901234567890
+      JWT_EXPIRATION: "3600000"
+      RAZORPAY_KEY_ID: rzp_test_RlXnbhn8UaEbEL
+      RAZORPAY_KEY_SECRET: vIfXVAsLHzVr4nEcqWL5Qeb7
+    volumes:
+      - ./src/main/resources/application.properties:/app/config/application.properties
+    restart: unless-stopped
+
+volumes:
+  mysql_data:
+
+
+
+1.salessavvy application backend floder open chesi ->ante salessavvybackend floder degara path degara type cmd(eg:D:\SalessavvyProject\SalessavvyBackend\Sales_savvy>) ila cmd open chesi
+
+step 1:docker build -t salessavvy .  --> application build kosam
+step 2:docker images		     -->this will shows docker images
+step 3:docker-compose up --build     -->application run kosam --> after this go to postman type 
+
+Registeration kosam:
+
+url:http://localhost:9090/api/users/register
+method:POST
+headers:  key:Content-Type,value:application/json
+body->raw->
+
+{
+    "username":"mouni",
+    "email":"mouni@example.com",
+    "password":"123",
+    "role":"CUSTOMER"
+}
+
+login kosam:
+
+url:http://localhost:9090/api/auth/login
+method:POST
+body->raw->
+
+{
+    "username":"mouni",
+    "password":"123"
+    
+}
+
+step 4:docker ps		     -->it will show the running applications
+step 5:docker logs -f salessavvy-backend --->it will show logs of particular application(we need to give name of application)
+step 6:docker exec -it salessavvy-mysql mysql -u root -p  --> it will use to access mysql database in docker
+step 7:docker-compose down  --> this will stop nad remove applications
+step 8:docker-compose restart  -->this will restart applications
+
+=====================================================================================================================================
+✅ YES — if your frontend and backend are separate apps, BOTH need their own Dockerfiles.
+
+But you need only ONE docker-compose.yml for the whole project.
+
+Let me explain clearly:
+
+🟦 Frontend and backend are two different applications
+
+Meaning:
+
+Part				Is it its own app?	Needs Dockerfile?
+Backend (Spring Boot)		✔ yes			✔ yes
+Frontend (React/Vite/Angular)	✔ yes			✔ yes
+MySQL				✔ yes			✖ (no, using MySQL Docker image)
+
+So when Docker runs your project:
+
+One container runs backend
+
+One container runs frontend
+
+One container runs MySQL
+
+This is called a multi-container application.
+
+🟩 You only create ONE docker-compose.yml
+
+Example structure:
+
+project
+│
+├── backend/
+│   └── Dockerfile
+│
+├── frontend/
+│   └── Dockerfile
+│
+└── docker-compose.yml   ← ONE file, handles everything
+
+docker-compose.yml runs all services:
+
+MySQL
+
+Backend
+
+Frontend
+
+🔥 So: Do you need a frontend Dockerfile?
+✔️ YES — if you want frontend to run inside Docker
+❌ NO — if you want frontend to run with npm run dev outside Docker
+
+But in your case, you want the application to open in browser from Docker, so YES you must dockerize the frontend too.
+
+🟦 What happens if you dockerize ONLY the backend?
+
+You get exactly what you are experiencing now:
+
+Backend runs
+
+API works
+
+MySQL runs
+❌ But NO frontend UI in browser
+
+Because Docker has NOTHING to serve your frontend files.
+
+
+
+
+
+
+		
